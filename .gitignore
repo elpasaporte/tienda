@@ -1,0 +1,13 @@
+# Made by `just setup` and `just build`.
+.venv/
+_site/
+fdroid/repo/
+fdroid/archive/
+fdroid/tmp/
+fdroid/stats/
+
+# This repository is public: the repo signing key never goes here.
+*.p12
+*.jks
+*.keystore
+.env

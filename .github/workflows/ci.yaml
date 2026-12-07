@@ -1,0 +1,40 @@
+---
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: fdroid lint, shellcheck and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - uses: extractions/setup-just@v4
+      - run: just setup
+      - name: fdroid lint and the canonical metadata format
+        working-directory: fdroid
+        run: |
+          ../.venv/bin/fdroid lint
+          if [ -n "$(../.venv/bin/fdroid rewritemeta --list)" ]; then
+            echo "::error::the metadata is not in fdroidserver's format; run 'just fmt'."
+            exit 1
+          fi
+      - run: shellcheck scripts/*.sh
+      - run: just test
+
+  actionlint:
+    uses: elpasaporte/.github/.github/workflows/actionlint.yaml@main
+
+  markdownlint:
+    uses: elpasaporte/.github/.github/workflows/markdownlint.yaml@main

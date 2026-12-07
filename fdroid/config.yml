@@ -1,0 +1,23 @@
+# fdroidserver configuration for the tienda repository.
+# Secrets come from the environment; this file is public.
+
+repo_url: https://elpasaporte.github.io/tienda/repo
+repo_name: elpasaporte
+repo_description: >-
+  The Android apps of elpasaporte, the tools that bring one gopass password
+  store to every device: passwords-droid on the phone and reloj on the Wear OS
+  watch. The APKs are the signed releases from GitHub, unchanged.
+repo_icon: icon.png
+
+# The phone and the watch APKs share one application id, and the watch's
+# version codes are above the phone's (see the README). Archiving keeps the
+# highest version codes per package, which would move every phone APK out of
+# the main repository, so there is no archive: scripts/fetch.sh decides how
+# many releases are listed.
+archive_older: 0
+
+# The index signing key, restored from the GitHub secrets by the pages workflow.
+keystore: {env: FDROID_KEYSTORE}
+keystorepass: {env: FDROID_KEYSTORE_PASS}
+keypass: {env: FDROID_KEY_PASS}
+repo_keyalias: {env: FDROID_KEY_ALIAS}
