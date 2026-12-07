@@ -14,7 +14,13 @@ The address is:
 https://elpasaporte.github.io/tienda/repo
 ```
 
-The fingerprint of the index signing key is printed by `scripts/make-keystore.sh` when the key is made, and shown on the repository page. Until the key exists and the first run has published the repository, there is no fingerprint to check here.
+The fingerprint of the index signing key (SHA-256) is:
+
+```text
+48B021ABB0E3E68B1BC43AF187B93F02437CDFBFDA83EBA7995700FA8EE470D2
+```
+
+Check that the client shows the same value before you add the repository.
 
 - **F-Droid**: open <https://elpasaporte.github.io/tienda/repo/> on the phone and tap the link, or scan its QR code; or in F-Droid open Settings, Repositories, the add button, and paste the address. The link and the QR code carry the fingerprint, so F-Droid checks the key at once.
 - **Droid-ify and Neo Store**: open Repositories, the add button, and paste the address and the fingerprint.
@@ -52,7 +58,7 @@ The app's name, description, categories and icon are in `fdroid/metadata/`, and 
 
 1. In the repository's Settings, Pages, set Source to "GitHub Actions".
 2. Make the index signing key. `scripts/make-keystore.sh` (or `just keystore`) prints the steps and runs nothing: it makes a PKCS12 keystore with `keytool`, keeps it and its password in gopass under `android/tienda-fdroid` and `android/tienda-fdroid-p12-base64`, and sets the four secrets below from gopass. The key never enters this repository.
-3. Put the fingerprint the script prints in the section above.
+3. Put the fingerprint the script prints in the section above (done for the current key).
 4. Run the `pages` workflow.
 
 | Secret | Holds |

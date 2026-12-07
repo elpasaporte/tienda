@@ -6,6 +6,10 @@
 # which keep the signature of their own release. Clients pin the key's
 # fingerprint when the repository is added, so a new key means every phone and
 # watch must remove and add the repository again: keep it, never rotate it.
+#
+# keytool needs a real JDK. On macOS /usr/bin/keytool is a stub without one, so
+# run the steps in one shell with a JDK first in PATH:
+#   PATH=/opt/homebrew/opt/openjdk/bin:$PATH bash -euo pipefail -c "$(scripts/make-keystore.sh)"
 set -euo pipefail
 
 repo="${1:-elpasaporte/tienda}"
