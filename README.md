@@ -1,5 +1,7 @@
 # tienda: Spanish for "shop"
 
+![El Pasaporte logo: a passport with a key on its cover](https://raw.githubusercontent.com/elpasaporte/.github/main/brand/logo.svg)
+
 tienda is the [F-Droid](https://f-droid.org) repository of [elpasaporte](https://github.com/elpasaporte), the tools that bring one gopass password store to every device. It lists [passwords-droid](https://github.com/elpasaporte/passwords-droid) for the phone and [reloj](https://github.com/elpasaporte/reloj) for the Wear OS watch, so both update themselves through F-Droid, Droid-ify or Neo Store. GitHub Pages serves it; the landing page of the whole set is <https://elpasaporte.github.io/>.
 
 The APKs are the signed releases of the two repositories, unchanged. tienda builds nothing: it downloads the release APKs, writes the F-Droid index and signs the index with its own key.
