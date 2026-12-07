@@ -5,7 +5,7 @@ repo_url: https://elpasaporte.github.io/tienda/repo
 repo_name: elpasaporte
 repo_description: >-
   The Android apps of elpasaporte, the tools that bring one gopass password
-  store to every device: passwords-droid on the phone and reloj on the Wear OS
+  store to every device: pasaporte-android on the phone and reloj on the Wear OS
   watch. The APKs are the signed releases from GitHub, unchanged.
 repo_icon: icon.png
 

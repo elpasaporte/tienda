@@ -3,7 +3,7 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 fdroid := justfile_directory() / ".venv/bin/fdroid"
 
 # The GitHub repositories whose release APKs are listed
-sources := "elpasaporte/passwords-droid elpasaporte/reloj"
+sources := "elpasaporte/pasaporte-android elpasaporte/reloj"
 
 # The published repository, where the previous index is read from
 repo_url := "https://elpasaporte.github.io/tienda/repo"

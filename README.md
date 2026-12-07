@@ -2,7 +2,7 @@
 
 ![El Pasaporte logo: a passport with a key on its cover](https://raw.githubusercontent.com/elpasaporte/.github/main/brand/logo.svg)
 
-tienda is the [F-Droid](https://f-droid.org) repository of [elpasaporte](https://github.com/elpasaporte), the tools that bring one gopass password store to every device. It lists [passwords-droid](https://github.com/elpasaporte/passwords-droid) for the phone and [reloj](https://github.com/elpasaporte/reloj) for the Wear OS watch, so both update themselves through F-Droid, Droid-ify or Neo Store. GitHub Pages serves it; the landing page of the whole set is <https://elpasaporte.github.io/>.
+tienda is the [F-Droid](https://f-droid.org) repository of [elpasaporte](https://github.com/elpasaporte), the tools that bring one gopass password store to every device. It lists [pasaporte-android](https://github.com/elpasaporte/pasaporte-android) for the phone and [reloj](https://github.com/elpasaporte/reloj) for the Wear OS watch, so both update themselves through F-Droid, Droid-ify or Neo Store. GitHub Pages serves it; the landing page of the whole set is <https://elpasaporte.github.io/>.
 
 The APKs are the signed releases of the two repositories, unchanged. tienda builds nothing: it downloads the release APKs, writes the F-Droid index and signs the index with its own key.
 
@@ -25,21 +25,21 @@ Check that the client shows the same value before you add the repository.
 - **F-Droid**: open <https://elpasaporte.github.io/tienda/repo/> on the phone and tap the link, or scan its QR code; or in F-Droid open Settings, Repositories, the add button, and paste the address. The link and the QR code carry the fingerprint, so F-Droid checks the key at once.
 - **Droid-ify and Neo Store**: open Repositories, the add button, and paste the address and the fingerprint.
 
-The app is listed once, as "Passwords". On the phone it installs passwords-droid, and on the watch it installs reloj (see below). Updates arrive as with any other F-Droid app.
+The app is listed once, as "Pasaporte". On the phone it installs pasaporte-android, and on the watch it installs reloj (see below). Updates arrive as with any other F-Droid app.
 
 On the watch, the client itself must be installed once by hand, for example with `adb install` over Wi-Fi debugging, because Wear OS has no simpler way to install an app from outside Google Play. Whether a client's phone-sized screens work well on a round watch has not been tried yet.
 
 ## One package name, two devices
 
-reloj uses passwords-droid's application id, `me.parham1995.passwords`, because the Wearable Data Layer only joins apps with the same application id and the same signing key. F-Droid indexes by application id: two APKs of one package can never be two apps. They are two versions of one app, and the client picks the version that suits the device:
+reloj uses pasaporte-android's application id, `me.parham1995.passwords`, because the Wearable Data Layer only joins apps with the same application id and the same signing key. F-Droid indexes by application id: two APKs of one package can never be two apps. They are two versions of one app, and the client picks the version that suits the device:
 
 1. A client installs the highest version code that is compatible with the device. F-Droid's client and Droid-ify both drop a version whose manifest requires a hardware feature the device lacks.
-2. reloj requires `android.hardware.type.watch`, which a phone does not have. On the phone, every reloj APK is incompatible, and the highest compatible version is the newest passwords-droid.
-3. A watch could run passwords-droid's APK too (minimum SDK 34, no feature it lacks). So every reloj version code must be above every passwords-droid version code; then the watch always picks reloj.
+2. reloj requires `android.hardware.type.watch`, which a phone does not have. On the phone, every reloj APK is incompatible, and the highest compatible version is the newest pasaporte-android.
+3. A watch could run pasaporte-android's APK too (minimum SDK 34, no feature it lacks). So every reloj version code must be above every pasaporte-android version code; then the watch always picks reloj.
 
-passwords-droid's version code is `major * 10000 + minor * 100 + patch` (0.3.0 is 300). reloj's must be the same number plus 1,000,000,000 (0.1.0 is 1000000100). That leaves passwords-droid all of 0 to 999,999,999 and stays below Android's limit of 2,100,000,000.
+pasaporte-android's version code is `major * 10000 + minor * 100 + patch` (0.3.0 is 300). reloj's must be the same number plus 1,000,000,000 (0.1.0 is 1000000100). That leaves pasaporte-android all of 0 to 999,999,999 and stays below Android's limit of 2,100,000,000.
 
-`scripts/check-index.sh` checks this on every run, on the index that was just made: if a watch APK's version code is not above every phone APK's, the run fails and nothing is published. The same check fails the run when an APK is not in the index, which is what `fdroid update` does with an APK whose signer is not the passwords-droid release key pinned in `AllowedAPKSigningKeys`.
+`scripts/check-index.sh` checks this on every run, on the index that was just made: if a watch APK's version code is not above every phone APK's, the run fails and nothing is published. The same check fails the run when an APK is not in the index, which is what `fdroid update` does with an APK whose signer is not the pasaporte-android release key pinned in `AllowedAPKSigningKeys`.
 
 There is no archive repository (`archive_older: 0`). F-Droid's archive keeps the highest version codes of a package in the main index, which would be the watch's, and would move every phone APK out of it.
 
@@ -85,4 +85,4 @@ just build   # download, index, sign and check into _site/
 
 ## License
 
-[MIT](LICENSE). The APKs keep their own licenses: passwords-droid is GPL-3.0, reloj is MIT.
+[MIT](LICENSE). The APKs keep their own licenses: pasaporte-android is GPL-3.0, reloj is MIT.
