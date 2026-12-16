@@ -4,7 +4,7 @@ Guidance for Claude Code in this repository.
 
 ## What this is
 
-The F-Droid repository of elpasaporte on GitHub Pages, built with fdroidserver from the signed release APKs of pasaporte-android and reloj. It builds no app. The README explains the design, above all why the phone and the watch share one package.
+The F-Droid repository of elpasaporte on GitHub Pages, built with fdroidserver from the signed release APKs of pasaporte-android and reloj. It builds no app. `docs/design.md` explains the design, above all why the phone and the watch share one package, and `docs/setup.md` how the index key and the secrets are made.
 
 ## Commands: always `just`
 

@@ -10,7 +10,7 @@ repo_description: >-
 repo_icon: icon.png
 
 # The phone and the watch APKs share one application id, and the watch's
-# version codes are above the phone's (see the README). Archiving keeps the
+# version codes are above the phone's (see docs/design.md). Archiving keeps the
 # highest version codes per package, which would move every phone APK out of
 # the main repository, so there is no archive: scripts/fetch.sh decides how
 # many releases are listed.
