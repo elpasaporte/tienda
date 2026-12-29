@@ -5,7 +5,8 @@
 # The key signs the repository index (entry.jar, index-v1.jar), not the APKs,
 # which keep the signature of their own release. Clients pin the key's
 # fingerprint when the repository is added, so a new key means every phone and
-# watch must remove and add the repository again: keep it, never rotate it.
+# watch must remove and add the repository again: keep it, and replace it only
+# if it leaked.
 #
 # keytool needs a real JDK. On macOS /usr/bin/keytool is a stub without one, so
 # run the steps in one shell with a JDK first in PATH:
