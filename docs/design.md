@@ -22,7 +22,7 @@ The `pages` workflow runs every day, by hand, on a push to `main`, and on a `rep
 
 1. Installs fdroidserver, at the version `requirements.txt` pins, into a virtual environment.
 2. Restores the index signing key from the repository's secrets.
-3. Runs `just build`, which downloads the index the site serves now (so each APK keeps the date it was first listed), downloads the APKs of the last 3 releases of each source repository with `gh release download` (`scripts/fetch.sh`; drafts, pre-releases and repositories with no release yet are skipped), runs `fdroid update --rename-apks`, and runs `scripts/check-index.sh`.
+3. Runs `just build`, which downloads the index the site serves now (so each APK keeps the date it was first listed), downloads the APKs of the last 3 releases of each source repository with `gh release download` (`scripts/fetch.sh`; drafts, pre-releases, repositories with no release yet and releases older than the tag that the `justfile` names are skipped), runs `fdroid update --rename-apks`, and runs `scripts/check-index.sh`.
 4. Deploys `_site/`, which holds `repo/` and a small `index.html` that sends visitors to it.
 
 The app's name, description, categories and icon are in `fdroid/metadata/`, and the repository's name, description and icon in `fdroid/config.yml` and `fdroid/icon.png` (made from `fdroid/icon.svg`, the organisation's logo).

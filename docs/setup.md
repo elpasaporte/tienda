@@ -1,6 +1,6 @@
 # Set it up
 
-How to make the index signing key and the secrets of a new tienda. The current key exists; never replace it.
+How to make the index signing key and the secrets of a new tienda. The current key exists, made on 2026-12-29 after the first one leaked; do not replace it.
 
 1. In the repository's Settings, Pages, set Source to "GitHub Actions".
 2. Make the index signing key. `scripts/make-keystore.sh` (or `just keystore`) prints the steps and runs nothing: it makes a PKCS12 keystore with `keytool`, keeps it and its password in gopass under `android/tienda-fdroid` and `android/tienda-fdroid-p12-base64`, and sets the four secrets below from gopass. The key never enters this repository.
@@ -14,6 +14,6 @@ How to make the index signing key and the secrets of a new tienda. The current k
 | `FDROID_KEY_PASS` | the key's password; the same as the keystore's for PKCS12 |
 | `FDROID_KEY_ALIAS` | the key's alias, `tienda` |
 
-Never replace the key: clients pin its fingerprint, and a new key means every phone and watch must remove the repository and add it again.
+Never replace the key unless it leaked: clients pin its fingerprint, and a new key means every phone and watch must remove the repository and add it again.
 
 To publish a release at once instead of at the next daily run, a source repository's release workflow can send `gh api repos/elpasaporte/tienda/dispatches -f event_type=release` with a token that may write to tienda's contents.

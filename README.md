@@ -8,7 +8,7 @@ The APKs are the signed releases of the two repositories, unchanged. tienda buil
 
 ## Status
 
-Live. Each daily run lists the last 3 releases of each app.
+Live. Each daily run lists the last 3 releases of each app, from the first ones signed with the current key: pasaporte-android 0.5.3 and reloj 0.1.2.
 
 ## Add the repository to a client
 
@@ -21,10 +21,12 @@ https://elpasaporte.github.io/tienda/repo
 The fingerprint of the index signing key (SHA-256) is:
 
 ```text
-48B021ABB0E3E68B1BC43AF187B93F02437CDFBFDA83EBA7995700FA8EE470D2
+2C4C1DE693420F6CFC713AC22FC0CF69252D26EE2D5CFA33106D66793F68C439
 ```
 
 Check that the client shows the same value before you add the repository.
+
+**The key changed on 2026-12-29**, because the first one (`48B021AB…`) leaked. If you added the repository before that day, remove it from the client and add it again; the installed apps stay and keep their data.
 
 - **F-Droid**: open <https://elpasaporte.github.io/tienda/repo/> on the phone and tap the link, or scan its QR code; or in F-Droid open Settings, Repositories, the add button, and paste the address. The link and the QR code carry the fingerprint, so F-Droid checks the key at once.
 - **Droid-ify and Neo Store**: open Repositories, the add button, and paste the address and the fingerprint.

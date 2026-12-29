@@ -2,8 +2,10 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 
 fdroid := justfile_directory() / ".venv/bin/fdroid"
 
-# The GitHub repositories whose release APKs are listed
-sources := "elpasaporte/pasaporte-android elpasaporte/reloj"
+# The GitHub repositories whose release APKs are listed, each from the first
+# release signed with the key in AllowedAPKSigningKeys: the releases before it
+# have the key that leaked in December 2026
+sources := "elpasaporte/pasaporte-android@v0.5.3 elpasaporte/reloj@v0.1.2"
 
 # The published repository, where the previous index is read from
 repo_url := "https://elpasaporte.github.io/tienda/repo"
